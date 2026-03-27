@@ -74,27 +74,27 @@ class SniperDetector:
 
     Attributes:
         entry_threshold_seconds: Maximum seconds after market creation to be
-            considered a "sniper" entry (default 300 = 5 minutes).
-        min_cluster_size: Minimum wallets to form a cluster (default 3).
-        eps: DBSCAN epsilon parameter for neighborhood distance (default 0.5).
+            considered a "sniper" entry (default 600 = 10 minutes).
+        min_cluster_size: Minimum wallets to form a cluster (default 2).
+        eps: DBSCAN epsilon parameter for neighborhood distance (default 1.0).
         min_samples: DBSCAN minimum samples for core point (default 2).
     """
 
     def __init__(
         self,
         *,
-        entry_threshold_seconds: int = 300,
-        min_cluster_size: int = 3,
-        eps: float = 0.5,
+        entry_threshold_seconds: int = 600,
+        min_cluster_size: int = 2,
+        eps: float = 1.0,
         min_samples: int = 2,
         min_entries_per_wallet: int = 2,
     ) -> None:
         """Initialize the sniper detector.
 
         Args:
-            entry_threshold_seconds: Max seconds for sniper entry (default 300).
-            min_cluster_size: Minimum cluster size (default 3).
-            eps: DBSCAN epsilon (default 0.5).
+            entry_threshold_seconds: Max seconds for sniper entry (default 600).
+            min_cluster_size: Minimum cluster size (default 2).
+            eps: DBSCAN epsilon (default 1.0).
             min_samples: DBSCAN min samples (default 2).
             min_entries_per_wallet: Minimum entries to include wallet (default 2).
         """
