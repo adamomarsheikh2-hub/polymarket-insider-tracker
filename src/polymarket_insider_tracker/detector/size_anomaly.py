@@ -14,9 +14,9 @@ from polymarket_insider_tracker.ingestor.models import MarketMetadata, TradeEven
 logger = logging.getLogger(__name__)
 
 # Default configuration
-DEFAULT_VOLUME_THRESHOLD = 0.02  # 2% of daily volume
-DEFAULT_BOOK_THRESHOLD = 0.05  # 5% of order book depth
-DEFAULT_NICHE_VOLUME_THRESHOLD = Decimal("50000")  # $50k daily volume
+DEFAULT_VOLUME_THRESHOLD = 0.01  # 1% of daily volume
+DEFAULT_BOOK_THRESHOLD = 0.03  # 3% of order book depth
+DEFAULT_NICHE_VOLUME_THRESHOLD = Decimal("25000")  # $25k daily volume
 
 # Niche market categories - markets in these categories with low specificity
 # are more likely to have insider information value
@@ -64,9 +64,9 @@ class SizeAnomalyDetector:
 
         Args:
             metadata_sync: MarketMetadataSync for fetching market metadata.
-            volume_threshold: Threshold for volume impact (default 0.02 = 2%).
-            book_threshold: Threshold for book impact (default 0.05 = 5%).
-            niche_volume_threshold: Volume below which market is niche ($50k).
+            volume_threshold: Threshold for volume impact (default 0.01 = 1%).
+            book_threshold: Threshold for book impact (default 0.03 = 3%).
+            niche_volume_threshold: Volume below which market is niche ($25k).
         """
         self._metadata_sync = metadata_sync
         self._volume_threshold = volume_threshold
@@ -232,7 +232,7 @@ class SizeAnomalyDetector:
         """Determine if market is considered niche.
 
         A market is niche if:
-        - Volume is below threshold ($50k), OR
+        - Volume is below threshold ($25k), OR
         - Category is prone to insider info AND volume is unknown
 
         Args:

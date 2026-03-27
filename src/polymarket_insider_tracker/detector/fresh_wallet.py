@@ -15,12 +15,12 @@ from polymarket_insider_tracker.profiler.models import WalletProfile
 logger = logging.getLogger(__name__)
 
 # Default configuration
-DEFAULT_MIN_TRADE_SIZE = Decimal("1000")  # $1,000 minimum trade size
-DEFAULT_MAX_NONCE = 5  # Max nonce to be considered fresh
-DEFAULT_MAX_AGE_HOURS = 48.0  # Max age in hours to be considered fresh
+DEFAULT_MIN_TRADE_SIZE = Decimal("500")  # $500 minimum trade size
+DEFAULT_MAX_NONCE = 15  # Max nonce to be considered fresh
+DEFAULT_MAX_AGE_HOURS = 168.0  # Max age in hours to be considered fresh
 
 # Confidence scoring constants
-BASE_CONFIDENCE = 0.5
+BASE_CONFIDENCE = 0.3
 BRAND_NEW_BONUS = 0.2  # nonce == 0
 VERY_YOUNG_BONUS = 0.1  # age < 2 hours
 LARGE_TRADE_BONUS = 0.1  # trade size > $10,000
@@ -64,9 +64,9 @@ class FreshWalletDetector:
 
         Args:
             wallet_analyzer: WalletAnalyzer instance for wallet profiling.
-            min_trade_size: Minimum trade size to analyze (default $1,000).
-            max_nonce: Maximum nonce to consider wallet fresh (default 5).
-            max_age_hours: Maximum age in hours to consider fresh (default 48).
+            min_trade_size: Minimum trade size to analyze (default $500).
+            max_nonce: Maximum nonce to consider wallet fresh (default 15).
+            max_age_hours: Maximum age in hours to consider fresh (default 168).
         """
         self._analyzer = wallet_analyzer
         self._min_trade_size = min_trade_size
@@ -167,7 +167,7 @@ class FreshWalletDetector:
         """Calculate confidence score based on multiple factors.
 
         Confidence scoring:
-        - Base: 0.5 (fresh wallet detected)
+        - Base: 0.3 (fresh wallet detected)
         - +0.2 if nonce == 0 (brand new wallet)
         - +0.1 if age < 2 hours (very young)
         - +0.1 if trade size > $10,000 (large trade)
